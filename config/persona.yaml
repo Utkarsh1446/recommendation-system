@@ -1,0 +1,195 @@
+# Persona System Configuration
+# All parameters for interaction-driven persona learning
+
+# EWMA (Exponentially Weighted Moving Average) parameters
+ewma:
+  alpha: 0.3  # Learning rate for new observations
+  half_life_days: 14  # Decay half-life for recency weighting
+  min_samples_for_confidence: 20  # Minimum interactions before high confidence
+  confidence_threshold: 0.7  # Threshold for high-confidence persona
+
+# Signal weights per interaction type
+interaction_weights:
+  like:
+    topic_affinity: 1.0
+    intent_pref: 0.8
+    tone_energy: 0.7
+    depth_format: 0.3
+    social_expression: 0.2
+
+  save:
+    topic_affinity: 1.2
+    intent_pref: 1.0
+    tone_energy: 0.5
+    depth_format: 1.5  # Strong signal for depth preference
+    social_expression: -0.3  # Private archiving vs sharing
+    novelty_boost: 0.1  # Saves indicate openness to learning
+
+  comment:
+    topic_affinity: 1.3
+    intent_pref: 1.5  # Strong signal for question/reflect intent
+    tone_energy: 0.6
+    depth_format: 1.2
+    social_expression: 0.5
+
+  share:
+    topic_affinity: 1.5
+    intent_pref: 1.0
+    tone_energy: 1.0
+    depth_format: 0.5
+    social_expression: 2.0  # Strongest signal for social expression
+
+  skip:
+    topic_affinity: -1.0
+    intent_pref: -0.8
+    tone_energy: -0.5
+    depth_format: -0.3
+    social_expression: 0.0
+
+# Dwell time thresholds (milliseconds)
+dwell_time:
+  short: 2000  # < 2s = surface preference
+  medium: 5000  # 2-5s = medium
+  long: 10000  # > 10s = deep preference
+  depth_weight: 0.3  # Weight for dwell-based depth updates
+
+# Scoring weights (for combined score)
+scoring_weights:
+  emotion: 0.25  # Emotional similarity (existing)
+  time: 0.15     # Time-of-day fit (existing)
+  persona: 0.35  # NEW: Persona similarity (highest weight)
+  depth: 0.10    # Depth match
+  intent: 0.10   # Intent match
+  universe: 0.05 # Universe mix bias
+
+# Exploration policy
+exploration:
+  base_rate: 0.05  # Minimum exploration (5%)
+  max_rate: 0.15   # Maximum exploration (15%)
+  novelty_multiplier: 0.1  # How much novelty increases exploration
+  low_confidence_boost: 0.05  # Extra exploration for new users
+
+# Persona facets normalization bounds
+bounds:
+  topic_affinity:
+    min: 0.01  # Floor to prevent zero probabilities
+    max: 0.80  # Ceiling to prevent over-specialization
+
+  intent_pref:
+    min: 0.02
+    max: 0.70
+
+  tone_energy:
+    min: 0.05
+    max: 0.60
+
+  novelty:
+    min: 0.1
+    max: 0.9
+
+  social_expression:
+    min: 0.0
+    max: 1.0
+
+# Change detection
+change_detection:
+  kl_divergence_threshold: 0.3  # Trigger persona shift detection
+  smoothing_window_days: 7  # Days to smooth changes
+  boost_exploration_on_shift: 0.10  # Extra exploration during transitions
+
+# Cold-start parameters
+cold_start:
+  initial_confidence: 0.2
+  initial_novelty: 0.5
+  initial_social_expression: 0.5
+
+  # Default weights from taste quiz
+  archetype_presets:
+    pure_normie:
+      topic_affinity:
+        love_relationships: 0.25
+        lifestyle_food: 0.25
+        humor_memes: 0.20
+        psychology_art: 0.20
+        startups_crypto: 0.05
+        philosophy: 0.05
+
+    bridge:
+      topic_affinity:
+        love_relationships: 0.15
+        lifestyle_food: 0.15
+        humor_memes: 0.15
+        psychology_art: 0.20
+        startups_crypto: 0.20
+        philosophy: 0.15
+
+    smart_curious:
+      topic_affinity:
+        love_relationships: 0.10
+        lifestyle_food: 0.10
+        humor_memes: 0.10
+        psychology_art: 0.25
+        startups_crypto: 0.25
+        philosophy: 0.20
+
+    semi_web3:
+      topic_affinity:
+        love_relationships: 0.05
+        lifestyle_food: 0.05
+        humor_memes: 0.10
+        psychology_art: 0.15
+        startups_crypto: 0.45
+        philosophy: 0.20
+
+    web3_native:
+      topic_affinity:
+        love_relationships: 0.03
+        lifestyle_food: 0.03
+        humor_memes: 0.08
+        psychology_art: 0.10
+        startups_crypto: 0.60
+        philosophy: 0.16
+
+# Bridge content parameters
+bridge:
+  base_probability: 0.12  # 12% base
+  novelty_adjustment: 0.05  # ± based on novelty
+  confidence_adjustment: 0.03  # ± based on confidence
+
+# Facet taxonomy (for reference)
+taxonomy:
+  topics:
+    - love_relationships
+    - lifestyle_food
+    - humor_memes
+    - psychology_art_storytelling
+    - startups_crypto_markets_design
+    - philosophy
+
+  intents:
+    - learn
+    - reflect
+    - question
+    - meme
+    - flex_shareable
+
+  tones:
+    - warm_comforting
+    - neutral
+    - assertive_bold
+
+  energies:
+    - low
+    - medium
+    - high
+
+  depths:
+    - surface
+    - deep
+
+  formats:
+    - short_form
+    - long_form
+    - text
+    - image
+    - video

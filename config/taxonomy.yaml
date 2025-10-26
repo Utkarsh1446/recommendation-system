@@ -1,0 +1,329 @@
+# Content Taxonomy for Classification
+# Hierarchical structure with universe mapping
+
+version: 1
+
+# Universe definitions
+universes:
+  human:
+    - Love & Relationships
+    - Lifestyle & Food
+    - Humor & Memes
+    - Psychology & Art & Storytelling
+    - Entertainment & Media
+    - Health & Wellness
+
+  builder:
+    - Startups
+    - Crypto & Web3
+    - Markets & Finance
+    - Design & Product
+    - Engineering & Code
+    - Growth & Marketing
+
+  bridge:
+    - Philosophy & Life Lessons
+    - Productivity & Habits
+    - Tech Culture & Internet
+    - Personal Growth & Learning
+    - Future & Innovation
+
+# Category hierarchy with children and synonyms
+categories:
+  # HUMANVERSE CATEGORIES
+
+  Love & Relationships:
+    universe: human
+    children:
+      - Dating
+      - Breakups
+      - Long-term Relationships
+      - Self-love
+      - Marriage & Family
+    synonyms:
+      - "dating"
+      - "relationship"
+      - "breakup"
+      - "love life"
+      - "romance"
+      - "partner"
+      - "boyfriend"
+      - "girlfriend"
+
+  Lifestyle & Food:
+    universe: human
+    children:
+      - Cooking & Recipes
+      - Dining & Restaurants
+      - Fashion & Style
+      - Home & Decor
+      - Travel
+    synonyms:
+      - "recipe"
+      - "food"
+      - "cooking"
+      - "fashion"
+      - "style"
+      - "travel"
+      - "home decor"
+
+  Humor & Memes:
+    universe: human
+    children:
+      - Trends
+      - Satire
+      - Irony
+      - Relatable
+      - Dark Humor
+    synonyms:
+      - "meme"
+      - "funny"
+      - "lol"
+      - "lmao"
+      - "haha"
+      - "joke"
+      - "satire"
+
+  Psychology & Art & Storytelling:
+    universe: human
+    children:
+      - Mental Health
+      - Personal Stories
+      - Art & Creativity
+      - Music
+      - Literature
+    synonyms:
+      - "psychology"
+      - "mental health"
+      - "therapy"
+      - "art"
+      - "music"
+      - "story"
+      - "creative"
+
+  Entertainment & Media:
+    universe: human
+    children:
+      - Movies & TV
+      - Gaming
+      - Social Media Drama
+      - Celebrity
+    synonyms:
+      - "movie"
+      - "tv show"
+      - "netflix"
+      - "gaming"
+      - "game"
+      - "celebrity"
+
+  Health & Wellness:
+    universe: human
+    children:
+      - Fitness
+      - Nutrition
+      - Sleep
+      - Mindfulness
+    synonyms:
+      - "workout"
+      - "fitness"
+      - "gym"
+      - "health"
+      - "nutrition"
+      - "meditation"
+
+  # BUILDERVERSE CATEGORIES
+
+  Startups:
+    universe: builder
+    children:
+      - Fundraising
+      - Growth
+      - Founder Journey
+      - Product-Market Fit
+      - Team & Culture
+      - Exit & Acquisition
+    synonyms:
+      - "startup"
+      - "founder"
+      - "fundraising"
+      - "vc"
+      - "venture capital"
+      - "product market fit"
+      - "pmf"
+      - "launch"
+      - "mvp"
+
+  Crypto & Web3:
+    universe: builder
+    children:
+      - DeFi
+      - L2 & Scaling
+      - NFTs
+      - Airdrops
+      - Security
+      - DAOs
+      - Tokenomics
+    synonyms:
+      - "crypto"
+      - "web3"
+      - "blockchain"
+      - "defi"
+      - "nft"
+      - "airdrop"
+      - "dao"
+      - "token"
+      - "liquidity"
+      - "staking"
+      - "yield"
+
+  Markets & Finance:
+    universe: builder
+    children:
+      - Macro Economics
+      - Equities
+      - Crypto Markets
+      - Trading
+      - Portfolio
+    synonyms:
+      - "market"
+      - "finance"
+      - "trading"
+      - "stock"
+      - "macro"
+      - "economics"
+      - "portfolio"
+      - "investing"
+
+  Design & Product:
+    universe: builder
+    children:
+      - UI/UX Design
+      - Product Management
+      - User Research
+      - Design Systems
+    synonyms:
+      - "design"
+      - "ui"
+      - "ux"
+      - "product"
+      - "figma"
+      - "prototype"
+      - "user experience"
+
+  Engineering & Code:
+    universe: builder
+    children:
+      - Frontend
+      - Backend
+      - DevOps
+      - Open Source
+      - Tools & Libraries
+    synonyms:
+      - "code"
+      - "programming"
+      - "software"
+      - "engineering"
+      - "developer"
+      - "dev"
+      - "backend"
+      - "frontend"
+      - "devops"
+
+  Growth & Marketing:
+    universe: builder
+    children:
+      - Content Marketing
+      - SEO
+      - Growth Hacking
+      - Community
+      - Analytics
+    synonyms:
+      - "growth"
+      - "marketing"
+      - "seo"
+      - "content"
+      - "analytics"
+      - "community"
+
+  # BRIDGE CATEGORIES
+
+  Philosophy & Life Lessons:
+    universe: bridge
+    children:
+      - Existentialism
+      - Stoicism
+      - Life Advice
+      - Wisdom
+    synonyms:
+      - "philosophy"
+      - "life lesson"
+      - "wisdom"
+      - "stoic"
+      - "meaning"
+      - "purpose"
+
+  Productivity & Habits:
+    universe: bridge
+    children:
+      - Time Management
+      - Routines
+      - Focus & Deep Work
+      - Journaling
+    synonyms:
+      - "productivity"
+      - "habit"
+      - "routine"
+      - "focus"
+      - "deep work"
+      - "time management"
+
+  Tech Culture & Internet:
+    universe: bridge
+    children:
+      - Memes & Trends
+      - Tech Commentary
+      - Digital Culture
+    synonyms:
+      - "tech culture"
+      - "internet"
+      - "online"
+      - "digital"
+      - "tech twitter"
+
+  Personal Growth & Learning:
+    universe: bridge
+    children:
+      - Self-Improvement
+      - Education
+      - Skills & Learning
+      - Career Development
+    synonyms:
+      - "learning"
+      - "education"
+      - "self improvement"
+      - "growth"
+      - "skill"
+      - "career"
+
+  Future & Innovation:
+    universe: bridge
+    children:
+      - AI & ML
+      - Emerging Tech
+      - Future Trends
+      - Science
+    synonyms:
+      - "ai"
+      - "artificial intelligence"
+      - "machine learning"
+      - "future"
+      - "innovation"
+      - "science"
+      - "technology"
+
+# Confidence thresholds
+thresholds:
+  min_category_confidence: 0.25
+  min_universe_confidence: 0.40
+  max_categories_per_content: 3
+  bridge_threshold: 0.15  # If both human and builder scores within this range, tag as bridge

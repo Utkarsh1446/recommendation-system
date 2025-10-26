@@ -1,0 +1,225 @@
+# Labeling Rules for Content Classification
+# Regex patterns, gazetteers, overrides, and penalties
+
+version: 1
+
+# Hard overrides - force add categories when patterns match
+overrides:
+  - name: crypto_tokens
+    if:
+      regex_any:
+        - "\\b(ETH|BTC|SOL|MATIC|APT|SUI|INJ|ARB|OP)\\b"
+        - "\\b(Ethereum|Solana|Bitcoin|Polygon)\\b"
+        - "\\bairdrop"
+        - "\\bliquidity pool"
+        - "\\bstaking\\b"
+        - "\\byield farming"
+        - "\\bdefi\\b"
+    add_categories:
+      - "Crypto & Web3"
+    set_universe: "builder"
+    boost_score: 0.3
+
+  - name: startup_fundraising
+    if:
+      regex_any:
+        - "\\braised (our |a )?(seed|series [A-F]|pre-seed)"
+        - "\\bVC\\b"
+        - "\\bventure capital"
+        - "\\bfundraising"
+        - "\\bterm sheet"
+    add_categories:
+      - "Startups"
+      - "Fundraising"
+    set_universe: "builder"
+    boost_score: 0.25
+
+  - name: founder_journey
+    if:
+      regex_any:
+        - "\\bfounder\\b"
+        - "\\bstarted (my |our )?(company|startup)"
+        - "\\bbuilding in public"
+        - "\\bship(ped)? v[0-9]"
+        - "\\bproduct[- ]market fit"
+    add_categories:
+      - "Startups"
+      - "Founder Journey"
+    set_universe: "builder"
+
+  - name: relationships
+    if:
+      regex_any:
+        - "\\bbreakup\\b"
+        - "\\bex[- ]?(boyfriend|girlfriend)"
+        - "\\bdating app"
+        - "\\btinder|bumble|hinge"
+    add_categories:
+      - "Love & Relationships"
+    set_universe: "human"
+
+  - name: design_tools
+    if:
+      regex_any:
+        - "\\bfigma\\b"
+        - "\\bui/ux"
+        - "\\bdesign system"
+        - "\\bprototype"
+    add_categories:
+      - "Design & Product"
+    set_universe: "builder"
+
+  - name: code_languages
+    if:
+      regex_any:
+        - "\\b(python|javascript|typescript|rust|go|java)\\b"
+        - "\\breact|vue|angular|svelte"
+        - "\\bgithub|gitlab"
+        - "\\bopen[- ]?source"
+    add_categories:
+      - "Engineering & Code"
+    set_universe: "builder"
+
+# Penalties - reduce scores for spammy/low-quality signals
+penalties:
+  - name: giveaway_spam
+    if:
+      regex_any:
+        - "\\bfree (iphone|macbook|airpods)"
+        - "\\bgiveaway\\b.*\\bfollow\\b"
+        - "\\bclick link in bio"
+        - "\\b(urgent|limited time offer)\\b"
+    reduce_score: 0.4
+    add_quality_flag: "spam_suspected"
+
+  - name: excessive_emojis
+    if:
+      emoji_ratio_gt: 0.15  # > 15% emojis
+    reduce_score: 0.1
+
+  - name: excessive_caps
+    if:
+      caps_ratio_gt: 0.4  # > 40% uppercase
+    reduce_score: 0.15
+    add_quality_flag: "excessive_caps"
+
+# Entity gazetteers
+entities:
+  crypto_chains:
+    - Ethereum
+    - Solana
+    - Base
+    - Arbitrum
+    - Optimism
+    - BSC
+    - Polygon
+    - Avalanche
+    - Sui
+    - Aptos
+    - Injective
+    - XION
+    - Cosmos
+    - Polkadot
+
+  crypto_tickers:
+    - ETH
+    - BTC
+    - SOL
+    - INJ
+    - BNB
+    - MATIC
+    - APT
+    - SUI
+    - ARB
+    - OP
+    - AVAX
+    - DOT
+    - ATOM
+    - USDC
+    - USDT
+    - DAI
+
+  defi_protocols:
+    - Uniswap
+    - Aave
+    - Compound
+    - MakerDAO
+    - Curve
+    - Balancer
+    - Lido
+    - Rocket Pool
+
+  tech_companies:
+    - Google
+    - Meta
+    - Apple
+    - Microsoft
+    - Amazon
+    - Netflix
+    - Tesla
+    - OpenAI
+    - Anthropic
+
+  design_tools:
+    - Figma
+    - Sketch
+    - Adobe XD
+    - Framer
+    - Webflow
+
+# Toxicity wordlists (simple profanity check)
+toxicity:
+  profanity_words:
+    - fuck
+    - shit
+    - damn
+    - bitch
+    - ass
+    - hell
+  # Note: More comprehensive lists available; this is minimal
+
+  hate_speech_patterns:
+    - "\\b(kys|kill yourself)\\b"
+    - "\\bretard(ed)?\\b"
+  # Real systems would use proper hate speech detection models
+
+# NSFW heuristics
+nsfw:
+  keywords:
+    - nsfw
+    - explicit
+    - adult content
+    - onlyfans
+  # Real systems would use vision models for images
+
+# PII patterns (basic)
+pii:
+  patterns:
+    email: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"
+    phone: "\\b\\d{3}[-.]?\\d{3}[-.]?\\d{4}\\b"
+    ssn: "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+    credit_card: "\\b\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}[\\s-]?\\d{4}\\b"
+
+# Financial/medical advice disclaimers
+disclaimers:
+  financial_advice:
+    - "not financial advice"
+    - "nfa"
+    - "do your own research"
+    - "dyor"
+  medical_advice:
+    - "not medical advice"
+    - "consult a doctor"
+    - "see a professional"
+
+# Quality thresholds
+quality:
+  min_length: 10  # characters
+  max_length: 10000
+  min_words: 3
+  readability:
+    max_grade_level: 18  # Flesch-Kincaid
+  toxicity:
+    max_score: 0.8  # 0-1 scale
+  nsfw:
+    max_score: 0.7

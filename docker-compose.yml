@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: emotionrec_postgres
+    environment:
+      POSTGRES_USER: emotionrec
+      POSTGRES_PASSWORD: emotionrec
+      POSTGRES_DB: emotionrec
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U emotionrec"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Optional: PostHog self-hosted (uncomment to enable analytics)
+  # posthog:
+  #   image: posthog/posthog:latest
+  #   container_name: emotionrec_posthog
+  #   environment:
+  #     POSTHOG_SECRET_KEY: random-secret-key-change-me
+  #     POSTHOG_DB_NAME: posthog
+  #     POSTHOG_DB_USER: posthog
+  #     POSTHOG_DB_PASSWORD: posthog
+  #     POSTHOG_POSTGRES_HOST: postgres
+  #   ports:
+  #     - "8001:8000"
+  #   depends_on:
+  #     - postgres
+
+volumes:
+  postgres_data:
